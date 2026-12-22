@@ -19,7 +19,7 @@
 <body>
 <main>
 <h1>BiyoFix Cep · Gizlilik Politikası</h1>
-<div class="tarih">Yürürlük tarihi: 9 Aralık 2026 · Geliştirici: BiyoTech</div>
+<div class="tarih">Yürürlük tarihi: 22 Aralık 2026 · Geliştirici: BiyoTech</div>
 
 <p>Bu politika, Android uygulaması <b>BiyoFix Cep</b>'in (paket adı <code>com.biyotech.biyofixcep</code>) hangi verileri nasıl işlediğini açıklar. BiyoFix Cep; teknik servisler ve 2. el cihaz satıcıları için servis, müşteri, stok, finans ve cihaz alım-satım kayıtlarının tutulduğu bir işletme uygulamasıdır.</p>
 
@@ -27,7 +27,7 @@
 <ul>
   <li>Girdiğiniz bütün kayıtlar <b>yalnızca telefonunuzda</b> saklanır. BiyoTech'in bu verileri topladığı, gördüğü veya sakladığı bir sunucusu yoktur.</li>
   <li>Uygulamada hesap açma, reklam ve reklam amaçlı takip yoktur. Verileriniz satılmaz ve üçüncü kişilerle reklam amacıyla paylaşılmaz.</li>
-  <li>Veriler telefondan yalnızca sizin açtığınız özellikler (Google Drive yedeği, bulut eşitleme, yapay zekâ arıza analizi, paylaşım) kullanıldığında çıkar.</li>
+  <li>Veriler telefondan yalnızca sizin açtığınız özellikler (Google Drive yedeği, bulut eşitleme, yapay zekâ arıza analizi, paylaşım) veya telefonunuzun kendi Google yedeklemesi kullanıldığında çıkar.</li>
 </ul>
 
 <h2>2. Uygulamada tutulan veriler</h2>
@@ -36,6 +36,7 @@
   <tr><th>Veri</th><th>Neden</th></tr>
   <tr><td>Müşteri adı, telefon, e-posta, adres</td><td>Servis kaydı, bilgilendirme ve alacak takibi</td></tr>
   <tr><td>Cihaz bilgileri (marka, model, IMEI/seri no, arıza, ekran kilidi, fotoğraf)</td><td>Servis ve onarım takibi</td></tr>
+  <tr><td>Müşterinin ekranda attığı imza (isteğe bağlı)</td><td>Cihaz kabul veya teslim onayının servis fişine basılması; uygulamanın kendi klasöründe saklanır, yedeklere eklenmez, servis kaydı silinince silinir</td></tr>
   <tr><td>2. el alımda satıcının adı, telefonu, T.C. kimlik numarası ve kimlik fotoğrafı</td><td>Cihazın kimden alındığının kaydı ve satıcıya imzalatılan alım belgesi</td></tr>
   <tr><td>Ödeme, alacak, gelir-gider ve stok kayıtları</td><td>İşletmenin finans takibi</td></tr>
 </table>
@@ -45,7 +46,8 @@
 <table>
   <tr><th>Özellik</th><th>Ne gönderilir, nereye</th></tr>
   <tr><td>Google Drive yedeği (isteğe bağlı)</td><td>Kayıtların yedek dosyası, <b>sizin Google hesabınızdaki</b> Drive'ın uygulamaya özel gizli klasörüne yüklenir. BiyoTech bu dosyaya erişemez. Uygulama yalnızca kendi oluşturduğu dosyaları görebilir (<code>drive.appdata</code> izni) ve hesabın e-posta adresini hangi hesabın bağlı olduğunu göstermek için okur.</td></tr>
-  <tr><td>Bulut eşitleme (isteğe bağlı)</td><td>Web paneline veri aktarmak için kayıtlar, eşleştirme kodunuzdan türetilen bir kanal üzerinden üçüncü taraf <a href="https://ntfy.sh">ntfy.sh</a> bildirim sunucusuna HTTPS ile gönderilir. Bu iletim uçtan uca şifreli değildir; hassas veriler için yerel ağ bağlantısını tercih edin.</td></tr>
+  <tr><td>Android telefon yedeği</td><td>Telefonunuzun ayarlarında Google yedeklemesi açıksa Android, uygulama verilerini <b>sizin Google hesabınıza</b> yedekler. Kimlik fotoğrafları ve müşteri imzaları bu yedeğe alınmaz. Telefonun ayarlarından kapatabilirsiniz.</td></tr>
+  <tr><td>Bulut eşitleme (isteğe bağlı)</td><td>Web paneline veri aktarmak için kayıtlar, BiyoTech'in Supabase altyapısında çalışan eşitleme sunucusuna HTTPS ile gönderilir. Bu özellik varsayılan olarak kapalıdır. Veriler telefonda, eşleştirme kodunuzdan türetilen bir anahtarla <b>uçtan uca şifrelenir</b> (ChaCha20 + HMAC-SHA256); sunucu içeriği ve kodu göremez, şifreli veriyi en çok 10 dakika kullanıma açık tutar ve yeni mesaj geldikçe eskileri siler.</td></tr>
   <tr><td>Yerel web paneli (isteğe bağlı)</td><td>Aynı Wi-Fi ağındaki bilgisayarın tarayıcısına telefondan doğrudan aktarılır; internete çıkmaz.</td></tr>
   <tr><td>Yapay zekâ arıza analizi (isteğe bağlı)</td><td>Analiz istediğiniz arıza açıklaması ve cihaz bilgisi, Google Firebase üzerinden Google Gemini modeline gönderilir.</td></tr>
   <tr><td>Döviz kuru</td><td>Herkese açık kur servisinden güncel kur alınır; kişisel veri gönderilmez.</td></tr>
@@ -58,6 +60,7 @@
   <li><b>İnternet:</b> yedekleme, eşitleme, kur, yapay zekâ ve satın alma için.</li>
   <li><b>Bildirimler:</b> hatırlatma ve durum bildirimleri için.</li>
   <li><b>Kamera ve galeri:</b> yalnızca fotoğraf eklemek istediğinizde, Android'in sistem ekranları üzerinden açılır.</li>
+  <li><b>Barkod ve IMEI okutma:</b> kodlar Google Play Hizmetleri'nin kod tarayıcısıyla okunur. Uygulama kamera iznini istemez, yalnızca okunan kodu alır; görüntü uygulamaya verilmez.</li>
 </ul>
 
 <h2>5. Saklama ve silme</h2>
